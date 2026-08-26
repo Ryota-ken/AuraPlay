@@ -5,7 +5,7 @@ export function detectHeadsetProfile(descriptor: DeviceDescriptor | null): Heads
     return "unknown";
   }
 
-  const name = descriptor.deviceName.toLowerCase();
+  const name = (descriptor.deviceName ?? "").toLowerCase();
 
   if (name.includes("airpods") || name.includes("buds") || descriptor.supportsTransparencyMode) {
     return "tws_airpods";
